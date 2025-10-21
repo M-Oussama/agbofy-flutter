@@ -1,0 +1,25 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.agbofy.app",
+      "sha256_cert_fingerprints": [
+        "2C:B8:4C:B2:88:EA:D5:33:80:82:C9:5B:10:35:5E:81:39:FB:24:FA:70:60:A3:D5:35:EB:D7:0C:33:64:F2:EA"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.agbofy.app",
+      "sha256_cert_fingerprints": [
+        "REPLACE_WITH_YOUR_PRODUCTION_SHA256_FINGERPRINT"
+      ]
+    }
+  }
+]
