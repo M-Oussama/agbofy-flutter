@@ -2,7 +2,7 @@ import 'package:agbofy_merchant_app/core/models/Shop.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
-import '/core/router_generator.dart';
+import 'router_generator.dart';
 import 'repositories/app_repository.dart';
 
 class NavigationService {

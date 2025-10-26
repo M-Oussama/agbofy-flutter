@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:agbofy_merchant_app/core/models/Profile.dart';
-import 'package:agbofy_merchant_app/core/models/Shop.dart';
+import '../models/Profile.dart';
+import '../models/Shop.dart';
 
 import '../app_init.dart';
 import '../constants.dart';

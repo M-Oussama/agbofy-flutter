@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/constants.dart';
+import '../../theme/app_theme.dart';
 
 class HomeCardWidget extends StatefulWidget {
   const HomeCardWidget({
@@ -30,10 +31,16 @@ class _HomeCardWidgetState extends State<HomeCardWidget> {
         constraints: BoxConstraints(minHeight: 100, minWidth: 30.w),
         padding: EdgeInsets.all(10*2),
         decoration: BoxDecoration(
+          gradient: widget.selectedIndex == widget.index
+              ? AppTheme.primaryGradient
+              : null,
           color: widget.selectedIndex == widget.index
-              ? primaryColor
+              ? null
               : Colors.white,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+          boxShadow: widget.selectedIndex == widget.index
+              ? AppTheme.primaryShadow
+              : AppTheme.cardShadow,
         ),
         child: Row(
           children: [
@@ -41,11 +48,11 @@ class _HomeCardWidgetState extends State<HomeCardWidget> {
               radius: 18.0,
               backgroundColor: widget.selectedIndex == widget.index
                   ? Colors.white
-                  : primaryColor,
+                  : AppTheme.primaryOrange,
               child: SvgPicture.asset(
                 "assets/images/${widget.data[widget.index].icon}",
                 color: widget.selectedIndex == widget.index
-                    ? primaryColor
+                    ? AppTheme.primaryOrange
                     : Colors.white,
                 width: 14,
                 height: 14,

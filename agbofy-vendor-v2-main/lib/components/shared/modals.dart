@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:agbofy_merchant_app/core/utils.dart';
-import 'package:file_picker/file_picker.dart';
+// import 'package:file_picker/file_picker.dart'; // Temporairement désactivé
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
@@ -217,16 +217,10 @@ class Modals {
     XFile? image;
     // Permission.camera.request();
     if (option == FROM_GALLERY) {
-      List<String> extensions = exts;
-      FilePickerResult? result = await FilePicker.platform
-          .pickFiles(type: FileType.custom, allowedExtensions: extensions);
-      if (result != null) {
-        PlatformFile platformFile = result.files.first;
-        image = XFile(platformFile.path!);
-      }
+      // Utiliser ImagePicker au lieu de FilePicker temporairement
+      image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 70);
     } else {
-      image = (await ImagePicker()
-          .pickImage(source: ImageSource.camera, imageQuality: 30))!;
+      image = await ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 30);
     }
     var isValidImage = await _verifyImage(context, image, option);
     if (!isValidImage) {

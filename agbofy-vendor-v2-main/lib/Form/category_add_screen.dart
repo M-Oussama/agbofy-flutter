@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:agbofy_merchant_app/core/state_manager/bloc/category_bloc.dart';
 import 'package:agbofy_merchant_app/core/utils.dart';
@@ -88,7 +88,7 @@ class _CategoryAddScreenState extends State<CategoryAddScreen> {
                       Container(
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          "Image de votre catégorie",
+                          "Image de votre catÃ©gorie",
                           style: Theme.of(context).textTheme.labelMedium!,
                           textAlign: TextAlign.center,
                           maxLines: 3,
@@ -148,7 +148,7 @@ class _CategoryAddScreenState extends State<CategoryAddScreen> {
                         padding: EdgeInsets.only(bottom: 10, top: SIZE),
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          "Quel est le nom de votre catégorie ?",
+                          "Quel est le nom de votre catÃ©gorie ?",
                           style: Theme.of(context).textTheme.labelMedium!,
                           maxLines: 2,
                           textAlign: TextAlign.start,
@@ -164,7 +164,7 @@ class _CategoryAddScreenState extends State<CategoryAddScreen> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return "Veuillez saisir le nom de la catégorie";
+                            return "Veuillez saisir le nom de la catÃ©gorie";
                           }
                           return null;
                         },
@@ -174,7 +174,7 @@ class _CategoryAddScreenState extends State<CategoryAddScreen> {
                           padding: EdgeInsets.only(bottom: 10, top: SIZE),
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            "Descriptif de votre catégorie ?",
+                            "Descriptif de votre catÃ©gorie ?",
                             style: Theme.of(context).textTheme.labelMedium!,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -211,7 +211,7 @@ class _CategoryAddScreenState extends State<CategoryAddScreen> {
                         }
                         if (_nameController.text.isEmpty) {
                           scaffoldMessenger(context,
-                              "Veuillez saisir le nom de la catégorie");
+                              "Veuillez saisir le nom de la catÃ©gorie");
                           return;
                         }
                         BlocProvider.of<CategoryBloc>(context).add(
@@ -235,3 +235,4 @@ class _CategoryAddScreenState extends State<CategoryAddScreen> {
     );
   }
 }
+

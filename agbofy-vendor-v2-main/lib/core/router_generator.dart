@@ -180,7 +180,7 @@ class RouterGenerator {
         );
         break;
       case openingtime:
-        page = const OpeningTimeScreen();
+        page = OpeningTimeScreen();
         break;
       case settings:
         page = const SettingsScreen();

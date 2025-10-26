@@ -1,4 +1,4 @@
-import 'package:agbofy_merchant_app/core/enums/statusOrder.dart';
+﻿import 'package:agbofy_merchant_app/core/enums/statusOrder.dart';
 import 'package:agbofy_merchant_app/core/models/StatsShop.dart';
 import 'package:agbofy_merchant_app/core/state_manager/order_bloc.dart';
 import 'package:flutter/material.dart';
@@ -70,7 +70,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
             if (orders.isEmpty || isLoading)
               Center(
                 child: EmptyWidget(
-                  emptyText: "Aucune commande reçue",
+                  emptyText: "Aucune commande reÃ§ue",
                   loading: isLoading,
                 ),
               ),
@@ -214,7 +214,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         runSpacing: 10,
                         children: ordersList.asMap().entries.map((entry) {
                           int index = entry.key;
-                          Map<String, dynamic> item = entry.value;
                           return SpGridItem(
                             lg: 3,
                             md: 3,
@@ -222,7 +221,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
                             xs: 12,
                             child: OrdersCard(
                               index: index,
-                              orderItem: item,
                               data: ordersList[index],
                               onTap: () {
                                 Navigator.of(context)
@@ -246,3 +244,4 @@ class _OrdersScreenState extends State<OrdersScreen> {
     BlocProvider.of<OrderBloc>(context).add(FetchStatsShop());
   }
 }
+

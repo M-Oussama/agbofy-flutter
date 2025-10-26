@@ -136,7 +136,11 @@ final class Agbofy {
     );
   }
 
-  static Future<void> initialiseConnection(
+  // Variable pour stocker le message d'erreur de connexion
+  static String? connectionErrorMessage;
+  static bool isRetrying = false;
+  
+  static Future<bool> initialiseConnection(
     String domainId, [
     ParseOptions? options,
   ]) async {
@@ -152,38 +156,79 @@ final class Agbofy {
     _Base.registerClass<Favorites>('Favorites', () => Favorites());
     _Base.registerClass<Order>('Order', () => Order());
 
-    // int i = 0;
-    // print("${i++}. USER LOGIN...? ${!_connectionInitialized}");
-    if (!_connectionInitialized) {
+    if (isRetrying) {
+      connectionErrorMessage = null;
+    }
+    
+    if (!_connectionInitialized || isRetrying) {
+      isRetrying = false;
       WidgetsFlutterBinding.ensureInitialized();
-      await _ParseConnection.initUserService(options, () async {
-        _ParseConnection.isLogged.asBroadcastStream().listen((event) {
-          _userIsLogged.value = event;
-        });
-      });
-
-      ParseObject? actualDomain = await _ParseConnection.doc(
-        "Domain",
-        objectId: domainID(domainId),
-        where: (query) {
-          // query.whereEqualTo("active", true);
-          // query.whereGreaterThan("expireAt", DateTime.now());
-          return query;
-        },
-      );
-      if (actualDomain == null) {
-        throw "Domaine Not found";
+      try {
+        // Ajouter un timeout pour éviter que l'initialisation Parse bloque l'app
+        await _ParseConnection.initUserService(options, () async {
+          _ParseConnection.isLogged.asBroadcastStream().listen((event) {
+            _userIsLogged.value = event;
+          });
+        }).timeout(
+          const Duration(seconds: 10),
+          onTimeout: () {
+            print("Timeout lors de l'initialisation Parse - continuant en mode offline");
+            throw TimeoutException("Parse initialization timeout");
+          },
+        );
+      } catch (e) {
+        print("Erreur lors de l'initialisation du service utilisateur: $e");
+        connectionErrorMessage = "Impossible de se connecter au serveur. Veuillez vérifier votre connexion internet et réessayer.";
+        online.value = false;
+        _connectionInitialized = true; // Marquer comme initialisé pour éviter des tentatives répétées
+        _checkOnline(); // Démarrer la vérification périodique de la connexion
+        return false; // Échec de l'initialisation
       }
+
+      ParseObject? actualDomain;
+      try {
+        actualDomain = await _ParseConnection.doc(
+          "Domain",
+          objectId: domainID(domainId),
+          where: (query) {
+            return query;
+          },
+        );
+        if (actualDomain == null) {
+          connectionErrorMessage = "Domaine non trouvé. Veuillez contacter l'administrateur.";
+          throw "Domaine Not found";
+        }
+      } catch (e) {
+        print("Erreur lors de la récupération du domaine: $e");
+        if (connectionErrorMessage == null) {
+          connectionErrorMessage = "Impossible de récupérer les informations du domaine. Veuillez vérifier votre connexion internet et réessayer.";
+        }
+        online.value = false;
+        _connectionInitialized = true; // Marquer comme initialisé pour éviter des tentatives répétées
+        _checkOnline(); // Démarrer la vérification périodique de la connexion
+        return false; // Échec de l'initialisation
+      }
+      
       _currentDomain = actualDomain;
-      Price.currentCurrency = PriceCurrency.values.firstWhere((currency) =>
-          currency.name ==
-          (_currentDomain.get("currency") ?? Price.currentCurrency.name));
-      Localized.currentLocale = Locale(_currentDomain?.get("langue") ??
-          Localized.currentLocale.languageCode);
+      try {
+        Price.currentCurrency = PriceCurrency.values.firstWhere((currency) =>
+            currency.name ==
+            (_currentDomain.get("currency") ?? Price.currentCurrency.name));
+        Localized.currentLocale = Locale(_currentDomain?.get("langue") ??
+            Localized.currentLocale.languageCode);
+      } catch (e) {
+        print("Erreur lors de la configuration des paramètres régionaux: $e");
+        // Continuer malgré cette erreur, car elle n'est pas critique
+      }
+      
       online.value = true;
+      connectionErrorMessage = null;
       _checkOnline();
       _connectionInitialized = true;
+      return true; // Succès de l'initialisation
     }
+    
+    return online.value; // Retourne l'état actuel de la connexion
   }
   static _checkOnline(){
     _onlineTimer.cancel();

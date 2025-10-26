@@ -1,4 +1,4 @@
-import 'package:agbofy_merchant_app/core/models/Article.dart';
+﻿import 'package:agbofy_merchant_app/core/models/Article.dart';
 import 'package:agbofy_merchant_app/core/state_manager/bloc/article_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -70,7 +70,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
               if (datas.isEmpty || isLoading)
                 Center(
                   child: EmptyWidget(
-                    emptyText: "Aucun catalogue n'a encore été crée",
+                    emptyText: "Aucun catalogue n'a encore eÌteÌ creÌe",
                     loading: isLoading,
                   ),
                 ),
@@ -139,3 +139,4 @@ class _CatalogScreenState extends State<CatalogScreen> {
         .add(FetchListArticlesEvent(filter: q));
   }
 }
+

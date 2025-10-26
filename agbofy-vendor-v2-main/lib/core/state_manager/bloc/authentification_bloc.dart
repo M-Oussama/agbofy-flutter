@@ -67,7 +67,14 @@ class AuthentificationBloc
       DataResponse<dynamic> response = await ApiProvider().login(data);
 
       if (response.hasOk) {
-        AppRepository().persistToken(response.data);
+        // Extract token from response data (Map)
+        String? token;
+        if (response.data is Map) {
+          token = response.data['token'] as String?;
+        } else if (response.data is String) {
+          token = response.data as String;
+        }
+        AppRepository().persistToken(token);
         emit(LoginSuccess(data: response.data ?? response.statusMessage ?? ""));
       } else {
         emit(

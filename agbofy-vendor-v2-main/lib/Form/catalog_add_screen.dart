@@ -1,4 +1,4 @@
-import 'package:agbofy_merchant_app/core/models/Category.dart';
+﻿import 'package:agbofy_merchant_app/core/models/Category.dart';
 import 'package:agbofy_merchant_app/core/state_manager/bloc/article_bloc.dart';
 import 'package:agbofy_merchant_app/core/utils.dart';
 import 'package:flutter/material.dart';
@@ -186,7 +186,7 @@ class _CatalogAddScreenState extends State<CatalogAddScreen> {
                           ));
                         }
                       },
-                      labelCancel: currentStep > 0 ? "Précédent" : "Annuler",
+                      labelCancel: currentStep > 0 ? "PrÃ©cÃ©dent" : "Annuler",
                       labelValidation: currentStep < fragments.length - 1
                           ? "Suivant"
                           : "Enregistrer",
@@ -201,4 +201,5 @@ class _CatalogAddScreenState extends State<CatalogAddScreen> {
     );
   }
 }
+
 

@@ -3,7 +3,11 @@ part of 'agbofy.dart';
 String _serverUrl = const String.fromEnvironment("SERVER");
 final ParseOptions _server = ParseOptions(
   appId:const String.fromEnvironment("APP_NAME", defaultValue: "agbofy"),
-  serverUrl: domainHost(_serverUrl.isEmpty ? "https://loo.re": _serverUrl),
+  // Options:
+  // 1. Local: "http://10.0.2.2:1337" (nécessite MongoDB)
+  // 2. Back4App: "https://parseapi.back4app.com" (gratuit, en ligne)
+  // 3. Production: "https://loo.re"
+  serverUrl: domainHost(_serverUrl.isEmpty ? "https://parseapi.back4app.com": _serverUrl),
   liveQuery: true,
   clientKey: const String.fromEnvironment("CLIENT_KEY", defaultValue: "00b111c110f546e0a9884d106bb23f3f")
 );

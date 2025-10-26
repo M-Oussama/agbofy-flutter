@@ -3,6 +3,8 @@ import 'package:simple_grid/simple_grid.dart';
 
 import '../components/home/home_card_widget.dart';
 import '../core/constants.dart';
+import '../theme/app_theme.dart';
+import '../widgets/app_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -56,27 +58,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: Text(
-                          "Resultats",
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium!
-                              .copyWith(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
+                      AppSectionHeader(title: "Resultats"),
+                      AppCard(
+                        child: Container(
+                          width: MediaQuery.of(context).size.width,
+                          height: 200,
+                          child: Center(
+                            child: Text(
+                              "Graphique des résultats",
+                              style: AppTheme.bodyMedium.copyWith(
+                                color: AppTheme.textSecondary,
                               ),
-                        ),
-                      ),
-                      Container(
-                        width: MediaQuery.of(context).size.width,
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
                         ),
                       )
                     ],
@@ -90,27 +84,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: Text(
-                          "Graphes de Statistiques",
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium!
-                              .copyWith(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
+                      AppSectionHeader(title: "Graphes de Statistiques"),
+                      AppCard(
+                        child: Container(
+                          width: MediaQuery.of(context).size.width,
+                          height: 200,
+                          child: Center(
+                            child: Text(
+                              "Graphiques statistiques",
+                              style: AppTheme.bodyMedium.copyWith(
+                                color: AppTheme.textSecondary,
                               ),
-                        ),
-                      ),
-                      Container(
-                        width: MediaQuery.of(context).size.width,
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
                         ),
                       )
                     ],

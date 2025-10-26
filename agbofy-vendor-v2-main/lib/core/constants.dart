@@ -9,13 +9,14 @@ import 'package:intl/intl.dart';
 import 'router_generator.dart';
 
 const String TOKEN = "auth_token_mobile_Abgogfy]e)y_-xe";
-const String BASE_URL_DEV = "agbofy-api.poc-demo.com";
+// Parse Server local pour développement
+const String BASE_URL_DEV = "10.0.2.2:1337"; // Parse Server depuis émulateur Android
 const String BASE_URL_PROD = "agbofy-api.poc-demo.com";
 
-const String SCHEME = kReleaseMode || kProfileMode ? "https" : "https";
+const String SCHEME = kReleaseMode || kProfileMode ? "https" : "http"; // http pour Parse Server local
 const String BASE_HOST = kReleaseMode || kProfileMode
     ? BASE_URL_PROD
-    : BASE_URL_DEV; // BASE_URL_DEV;
+    : BASE_URL_DEV;
 
 const String BASE_URL = '$SCHEME://$BASE_HOST';
 const String storageKey = "mobileAgbofyVendorV2Application_";

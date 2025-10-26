@@ -42,18 +42,36 @@ class _ParseConnection {
 
     DefaultParseOptions._currentPlatform = options;
 
-    _parseApp = await DefaultParseOptions.currentPlatform.initParse(
-      coreStore: await CoreStoreSembast.getInstance(
-        password: DefaultParseOptions.currentPlatform.appId,
-      ).catchError((err) => CoreStoreSembast.getInstance()),
-      // debug: true, // When enabled, prints logs to console
-      // autoSendSessionId: true, // Required for authentication and ACL
-    );
+    try {
+      _parseApp = await DefaultParseOptions.currentPlatform.initParse(
+        coreStore: await CoreStoreSembast.getInstance(
+          password: DefaultParseOptions.currentPlatform.appId,
+        ).catchError((err) => CoreStoreSembast.getInstance()),
+        // debug: true, // When enabled, prints logs to console
+        // autoSendSessionId: true, // Required for authentication and ACL
+      ).timeout(const Duration(seconds: 8));
+    } catch (e) {
+      print('Erreur lors de l\'initialisation Parse: $e');
+      rethrow;
+    }
 
-    var response = await ParseConfig(debug: true).getConfigs();
+    // Ajout d'un timeout et gestion d'erreur pour éviter le blocage de l'application
+    try {
+      var response = await ParseConfig(debug: true).getConfigs()
+        .timeout(const Duration(seconds: 5), onTimeout: () {
+          print('Timeout lors de la récupération des configurations');
+          // Créer une réponse d'erreur sans utiliser le constructeur avec success
+          var response = ParseResponse();
+          response.error = ParseError(message: 'Timeout');
+          return response;
+        });
 
-    if (response.result is Map<String, dynamic>) {
-      configApp.addAll(response.result as Map<String, dynamic>);
+      if (response.result is Map<String, dynamic>) {
+        configApp.addAll(response.result as Map<String, dynamic>);
+      }
+    } catch (e) {
+      print('Erreur lors de la récupération des configurations: $e');
+      // Continuer l'exécution même en cas d'erreur
     }
     await initFn?.call();
     _payFunction = ParseCloudFunction('pay');
